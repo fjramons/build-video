@@ -1,0 +1,92 @@
+# ----- Common parameters -----
+export RESOLUTION="1920x1080"
+export FPS=30
+export OUTPUT_DIR="outputs"
+
+
+# ----- Input images to render as "video-slides" -----
+INPUT_IMAGES=(
+    "inputs/front_page.png"
+    "inputs/back_page.png"
+    "inputs/useful_references.png"
+)
+export INPUT_IMAGES_SERIALIZED=$(declare -p INPUT_IMAGES)
+export SLIDE_DURATION=5
+
+
+# ----- Separators between slides to be generated -----
+# (e.g., blank screen or transition)
+# Add your section titles here (spaces are handled automatically)
+SEPARATOR_TITLES=(
+    "OSM Installation and Setup"
+    "VIM and Cluster Registration"
+    "OKA Addition"
+    "App Instantiation"
+    "App Update"
+    "App Deletion"
+)
+export SEPARATOR_TITLES_SERIALIZED=$(declare -p SEPARATOR_TITLES)
+export SEPARATOR_DURATION=5
+
+
+# ----- Video concatenation -----
+
+# Sorted list of videos to concatenate
+#
+# List your files in the exact order you want them joined.
+# For inspiration, check:
+# - `outputs/slide_files.txt`
+# - `outputs/separator_files.txt`
+# - The rest of input video files in the `outputs/` folder
+#
+INPUT_VIDEOS=(
+    outputs/front_page.mp4
+    outputs/osm_installation_and_setup.mp4
+    'inputs/202601 Instalación OSM Rel 19.mp4'
+    'inputs/202601 Fin instalación OSM.mp4'
+    outputs/vim_and_cluster_registration.mp4
+    'inputs/202601 VIM and Cluster registration.mp4'
+    'inputs/202601 VIM and Cluster registration (progress 1 of 3).mp4'
+    'inputs/202601 VIM and Cluster registration (progress 2 of 3).mp4'
+    'inputs/202601 VIM and Cluster registration (progress 3 of 3).mp4'
+    outputs/oka_addition.mp4
+    'inputs/20260201 OKA addition.mp4'
+    outputs/app_instantiation.mp4
+    'inputs/202602 app-instance-creation-1.mp4'
+    'inputs/202602 app-instance-creation-2.mp4'
+    'inputs/202602 app-instance-creation-3.mp4'
+    'inputs/202602 app-instance-creation-4.mp4'
+    outputs/app_update.mp4
+    'inputs/202602 app-instance-update-1.mp4'
+    'inputs/202602 app-instance-update-2.mp4'
+    'inputs/202602 app-instance-update-3.mp4'
+    'inputs/202602 app-instance-update-4.mp4'
+    outputs/app_deletion.mp4
+    'inputs/202602 app-instance-delete-1.mp4'
+    'inputs/202602 app-instance-delete-2.mp4'
+    outputs/useful_references.mp4
+    outputs/back_page.mp4
+)
+export INPUT_VIDEOS_SERIALIZED=$(declare -p INPUT_VIDEOS)
+
+TODAY=$(date +%Y%m%d)
+export CONCATENATED_VIDEO_FILENAME="${TODAY}_(full)_OSM_Tutorial_Declarative_Operations.mp4"
+export CONCATENATION_MODE="copy"
+# Change to "recode" if clips have different specs (it will re-encode all clips, which is slower but more compatible)
+
+
+# ----- Chapter separation -----
+export DRAFT_METADATA_FILE="metadata_draft.txt"
+export METADATA_FILE="metadata.txt"
+export VIDEO_WITH_CHAPTERS_FILENAME="${CONCATENATED_VIDEO_FILENAME%.mp4}_with_chapters.mp4"
+
+
+# ----- Video reduction and optimization -----
+# Compression Settings
+## 0 (lossless) to 51 (worst). 28 is a great sweet spot for H.265.
+export CRF=28
+## slower = better compression, faster = larger file
+export PRESET="medium"
+## Set to true if you want to use the -an flag
+export STRIP_AUDIO=false
+export OPTIMIZED_VIDEO_FILENAME="${VIDEO_WITH_CHAPTERS_FILENAME%.mp4}_hevc.mp4"
